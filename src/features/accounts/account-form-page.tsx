@@ -1,10 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CurrencySelect } from "@/components/shared/currency-select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,7 +13,6 @@ import { useCreateAccount } from "@/features/accounts/account-queries";
 import { ErrorState } from "@/components/shared/error-state";
 import { LoadingState } from "@/components/shared/loading-state";
 import { useAccountTypes } from "@/features/reference-data/account-type-queries";
-import { currencyOptions } from "@/lib/currency";
 
 const accountSchema = z.object({
   name: z.string().min(1, "Nhập tên account"),
@@ -34,6 +34,7 @@ export function AccountFormPage() {
   const accountTypes = useAccountTypes();
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
@@ -107,9 +108,10 @@ export function AccountFormPage() {
 
             <div className="space-y-2">
               <Label htmlFor="accountTypeId">Account type</Label>
-              <select
+              <Input
                 id="accountTypeId"
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                select
+                slotProps={{ select: { native: true } }}
                 {...register("accountTypeId")}
               >
                 <option value="">Chọn account type</option>
@@ -118,25 +120,26 @@ export function AccountFormPage() {
                     {type.name} ({type.code})
                   </option>
                 ))}
-              </select>
+              </Input>
               {errors.accountTypeId ? <p className="text-sm text-destructive">{errors.accountTypeId.message}</p> : null}
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="currency">Currency</Label>
-                <select
-                  id="currency"
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  {...register("currency")}
-                >
-                  {currencyOptions.map((currency) => (
-                    <option key={currency.code} value={currency.code}>
-                      {currency.alpha} - {currency.name} ({currency.code})
-                    </option>
-                  ))}
-                </select>
-                {errors.currency ? <p className="text-sm text-destructive">{errors.currency.message}</p> : null}
+                <Controller
+                  control={control}
+                  name="currency"
+                  render={({ field }) => (
+                    <CurrencySelect
+                      error={Boolean(errors.currency)}
+                      helperText={errors.currency?.message}
+                      id="currency"
+                      onChange={field.onChange}
+                      value={field.value}
+                    />
+                  )}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="amount">Opening amount</Label>

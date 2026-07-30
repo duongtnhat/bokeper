@@ -1,8 +1,11 @@
-import { CircleDollarSign, Home, ReceiptText, Settings } from "lucide-react";
+import AccountBalanceWalletRoundedIcon from "@mui/icons-material/AccountBalanceWalletRounded";
+import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
+import ReceiptLongRoundedIcon from "@mui/icons-material/ReceiptLongRounded";
+import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
 
 export const navigation = [
-  { label: "Dashboard", href: "/app", icon: Home },
-  { label: "Accounts", href: "/app/accounts", icon: CircleDollarSign },
-  { label: "Transactions", href: "/app/transactions", icon: ReceiptText },
-  { label: "Settings", href: "/app/settings", icon: Settings },
+  { label: "Dashboard", href: "/app", icon: DashboardRoundedIcon },
+  { label: "Accounts", href: "/app/accounts", icon: AccountBalanceWalletRoundedIcon },
+  { label: "Transactions", href: "/app/transactions", icon: ReceiptLongRoundedIcon },
+  { label: "Settings", href: "/app/settings", icon: SettingsRoundedIcon },
 ];

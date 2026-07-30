@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import { Link } from "react-router-dom";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
@@ -23,7 +23,7 @@ export function AccountListPage() {
         </div>
         <Button asChild>
           <Link to="/app/accounts/new">
-            <Plus className="h-4 w-4" />
+            <AddRoundedIcon fontSize="small" />
             New account
           </Link>
         </Button>

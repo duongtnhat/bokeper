@@ -1,6 +1,6 @@
 # Bokeper Web
 
-Bokeper Web is the end-user expense management app for the Bokeper backend. It is built with React, Vite, TypeScript, Tailwind CSS, shadcn/ui-style components, TanStack Query, React Hook Form, Zod, and Parse JavaScript SDK.
+Bokeper Web is the end-user expense management app for the Bokeper backend. It is built with React, Vite, TypeScript, Material UI, Tailwind CSS utility layout, TanStack Query, React Hook Form, Zod, and Parse JavaScript SDK.
 
 The current homepage is intentionally minimal and only shows a login button. The richer homepage will be designed later.
 

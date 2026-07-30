@@ -1,9 +1,14 @@
-import { LogOut } from "lucide-react";
+import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
+import { Tooltip, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-provider";
 
-export function UserMenu() {
+interface UserMenuProps {
+  iconOnly?: boolean;
+}
+
+export function UserMenu({ iconOnly = false }: UserMenuProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -12,14 +17,31 @@ export function UserMenu() {
     navigate("/", { replace: true });
   };
 
+  if (iconOnly) {
+    return (
+      <Tooltip title="Dang xuat">
+        <span>
+          <Button aria-label="Dang xuat" size="icon" variant="ghost" onClick={handleLogout}>
+            <LogoutRoundedIcon fontSize="small" />
+          </Button>
+        </span>
+      </Tooltip>
+    );
+  }
+
   return (
     <div className="flex items-center gap-3">
-      <span className="hidden max-w-48 truncate text-sm text-muted-foreground sm:inline">
+      <Typography
+        color="text.secondary"
+        noWrap
+        sx={{ display: { xs: "none", sm: "block" }, maxWidth: 192 }}
+        variant="body2"
+      >
         {user?.get("email") || user?.getUsername()}
-      </span>
+      </Typography>
       <Button variant="outline" size="sm" onClick={handleLogout}>
-        <LogOut className="h-4 w-4" />
-        Đăng xuất
+        <LogoutRoundedIcon fontSize="small" />
+        Dang xuat
       </Button>
     </div>
   );

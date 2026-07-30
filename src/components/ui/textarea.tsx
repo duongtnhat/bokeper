@@ -1,17 +1,23 @@
-import type * as React from "react";
-import { cn } from "@/lib/utils";
+import { TextField } from "@mui/material";
+import type { TextFieldProps } from "@mui/material/TextField";
+import { forwardRef } from "react";
 
-export function Textarea({
-  className,
-  ...props
-}: React.ComponentProps<"textarea">) {
+export type TextareaProps = Omit<TextFieldProps, "multiline" | "variant">;
+
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
+  { className, minRows = 4, ...props },
+  ref,
+) {
   return (
-    <textarea
-      className={cn(
-        "flex min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
-        className,
-      )}
+    <TextField
+      className={className}
+      fullWidth
+      inputRef={ref}
+      minRows={minRows}
+      multiline
+      size="small"
+      variant="outlined"
       {...props}
     />
   );
-}
+});

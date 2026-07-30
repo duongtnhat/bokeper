@@ -1,5 +1,10 @@
 import { getCurrencyAlphaCode, getCurrencyMinorDigits } from "@/lib/currency";
 
+export function majorToMinorAmount(amount: number, currencyCode: string) {
+  const minorDigits = getCurrencyMinorDigits(currencyCode);
+  return Math.round(amount * 10 ** minorDigits);
+}
+
 export function formatMoney(amount: number, currencyCode: string) {
   const alphaCode = getCurrencyAlphaCode(currencyCode);
   const minorDigits = getCurrencyMinorDigits(currencyCode);

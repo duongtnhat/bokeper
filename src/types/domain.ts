@@ -31,6 +31,7 @@ export interface TransactionType {
   description?: string;
   code: string;
   tag?: string[];
+  accountType?: AccountType;
   action: TransactionAction;
   allowNegative: boolean;
 }
